@@ -7,7 +7,7 @@ import streamlit as st
 st.set_page_config(
     page_title="ShopFlow - Python",
     page_icon="🛒",
-    layout="wide",
+    layout="centered",
 )
 
 
@@ -126,9 +126,9 @@ DEFAULT_PRODUCTS = {
 st.markdown("""
 <style>
 .stApp { background: linear-gradient(135deg, #f0fdf4 0%, #effaff 100%); color: #173b2b; }
-.block-container { padding-top: 1.8rem; padding-bottom: 3rem; max-width: 1000px; }
+.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 720px; }
 h1, h2, h3, h4, p, label, li, .stMarkdown, [data-testid="stCaptionContainer"] { color: #173b2b; }
-.shop-title { color: #14532d; font-size: 2.4rem; font-weight: 850; letter-spacing: -1px; line-height: 1.15; margin: 0; }
+.shop-title { color: #14532d; font-size: 2.3rem; font-weight: 850; letter-spacing: -1px; line-height: 1.15; margin: 0; }
 .deployed-line { color: #28734b; font-size: 1rem; font-weight: 650; margin-top: 5px; margin-bottom: 7px; }
 .shop-tagline { color: #2f7a53 !important; font-size: 0.98rem; margin-top: 4px; }
 .section-line { border: 0; border-top: 2px solid #a7e7bd; margin: 12px 0 22px 0; }
@@ -137,23 +137,36 @@ h1, h2, h3, h4, p, label, li, .stMarkdown, [data-testid="stCaptionContainer"] { 
 .basket-art svg { width: min(100%, 380px); height: auto; }
 .welcome-heading { color: #14532d; text-align: center; font-size: 1.65rem; font-weight: 800; margin: 4px 0 8px 0; }
 .welcome-description { color: #264d39 !important; text-align: center; font-size: 1rem; line-height: 1.6; margin: 0 auto; max-width: 760px; }
-.product-card { background: #ffffff; border: 2px solid #c8efd6; border-radius: 17px; padding: 14px 10px 13px 10px; text-align: center; box-shadow: 0 3px 12px rgba(20, 83, 45, 0.07); margin-bottom: 8px; }
+.product-card { background: #ffffff; border: 2px solid #c8efd6; border-radius: 17px; padding: 12px 6px 11px 6px; text-align: center; box-shadow: 0 3px 12px rgba(20, 83, 45, 0.07); margin-bottom: 8px; }
 .product-card.selected { border: 3px solid #16a34a; background: #f0fdf4; }
 .product-picture { display: flex; justify-content: center; align-items: center; min-height: 80px; }
-.product-picture svg { width: 76px; height: 76px; }
-.product-name { color: #14532d !important; font-weight: 800; font-size: 1.05rem; margin-top: 4px; }
-.product-info { color: #2f5d46 !important; font-size: 0.95rem; margin-top: 4px; }
+.product-picture svg { width: 72px; height: 72px; }
+.product-name { color: #14532d !important; font-weight: 800; font-size: 1rem; margin-top: 4px; }
+.product-info { color: #2f5d46 !important; font-size: 0.92rem; margin-top: 4px; }
 .footer-note { text-align: center; color: #3f6b55 !important; font-size: 0.9rem; padding-top: 22px; }
+.qty-box { height: 3rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: #14532d; background: #ffffff; border: 2px solid #86cfa2; border-radius: 11px; }
 [data-testid="stWidgetLabel"] p, .stTextInput label, .stNumberInput label { color: #14532d !important; font-weight: 700 !important; opacity: 1 !important; }
 div[data-baseweb="input"], div[data-baseweb="textarea"] { background-color: #ffffff !important; border: 1px solid #86cfa2 !important; border-radius: 10px !important; }
 div[data-baseweb="input"] input, .stTextInput input, .stNumberInput input { background-color: #ffffff !important; color: #173b2b !important; -webkit-text-fill-color: #173b2b !important; caret-color: #14532d !important; }
 input::placeholder { color: #5f7467 !important; -webkit-text-fill-color: #5f7467 !important; opacity: 1 !important; }
 [data-testid="stForm"] { border: 1px solid #b7dfc5 !important; border-radius: 16px !important; background: rgba(255,255,255,0.55) !important; padding: 16px !important; }
-div.stButton > button, div.stFormSubmitButton > button, [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button { width: 100%; border-radius: 11px !important; border: 1px solid #4ade80 !important; background: #dcfce7 !important; color: #14532d !important; font-weight: 700 !important; min-height: 2.55rem; }
+
+/* ALL BUTTONS: same width (full), same height, same look */
+div.stButton, [data-testid="stButton"], div.stFormSubmitButton, [data-testid="stFormSubmitButton"] { width: 100% !important; }
+div.stButton > button, div.stFormSubmitButton > button, [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button { width: 100% !important; min-height: 3rem !important; height: 3rem !important; padding: 0 0.4rem !important; border-radius: 11px !important; border: 1px solid #4ade80 !important; background: #dcfce7 !important; color: #14532d !important; font-weight: 700 !important; font-size: 1rem !important; line-height: 1.1 !important; }
+div.stButton > button p, div.stFormSubmitButton > button p, [data-testid="stButton"] button p { margin: 0 !important; font-size: 1rem !important; color: inherit !important; }
 div.stButton > button:hover, div.stFormSubmitButton > button:hover { border-color: #0284c7 !important; background: #e0f2fe !important; color: #075985 !important; }
-div.stButton > button[kind="primary"], div.stFormSubmitButton > button[kind="primary"], button[data-testid="stBaseButton-primary"] { background: #166534 !important; border-color: #166534 !important; color: #ffffff !important; }
+div.stButton > button[kind="primary"], div.stFormSubmitButton > button[kind="primary"], button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"] { background: #166534 !important; border-color: #166534 !important; color: #ffffff !important; }
 div.stButton > button[kind="primary"]:hover, div.stFormSubmitButton > button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover { background: #15803d !important; border-color: #15803d !important; color: #ffffff !important; }
 div.stButton > button:disabled { background: #e5e7eb !important; color: #4b5563 !important; border-color: #d1d5db !important; }
+
+/* Keep columns side by side, even on a phone */
+[data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 0.6rem !important; }
+[data-testid="stColumn"], [data-testid="column"] { min-width: 0 !important; flex: 1 1 0 !important; width: auto !important; }
+
+/* The panel that opens right under the selected product */
+@keyframes slideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+[data-testid="stVerticalBlockBorderWrapper"]:has(.slide-panel) { border: 2px solid #4ade80 !important; background: #f7fff9 !important; border-radius: 16px !important; animation: slideDown 0.25s ease-out; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -169,11 +182,13 @@ STARTING_VALUES = {
     "selected_customer": None,
     "selected_admin": None,
     "pending_add": None,            # waiting for "Confirm" on add to cart
-    "pending_admin": None,          # waiting for "Confirm" on admin change
+    "pending_admin": None,          # waiting for "Confirm" on an admin change
     "message": None,                # (kind, text) shown once
     "checkout_done": False,
     "order": None,
     "add_form_count": 0,
+    "draft_qty": 1,                 # quantity shown in the - / + box
+    "draft_stock": 0,               # stock shown in the - / + box
 }
 
 for key, value in STARTING_VALUES.items():
@@ -264,35 +279,37 @@ def cart_count():
     return sum(st.session_state.customer_cart.values())
 
 
-def parse_price(text):
-    # Returns a number, or None if the text is not a price above zero.
-    text = text.strip()
-    if not re.fullmatch(r"[0-9]+(\.[0-9]+)?", text, re.ASCII):
-        return None
-    value = float(text)
-    if value <= 0:
-        return None
+def stepper(draft_key, low, high, name):
+    # A  [ - ]  number  [ + ]  row. The number lives in session state
+    # under draft_key. high=None means there is no upper limit.
+    value = st.session_state[draft_key]
+
+    minus_col, number_col, plus_col = st.columns(3)
+
+    with minus_col:
+        if st.button("−", key=f"{name}_minus", disabled=value <= low):
+            st.session_state[draft_key] = value - 1
+            st.rerun()
+
+    with number_col:
+        show_html(f'<div class="qty-box">{value}</div>')
+
+    with plus_col:
+        at_top = high is not None and value >= high
+        if st.button("+", key=f"{name}_plus", disabled=at_top):
+            st.session_state[draft_key] = value + 1
+            st.rerun()
+
     return value
-
-
-def parse_stock(text):
-    # Returns a whole number (0 or more), or None if invalid.
-    text = text.strip()
-    if not re.fullmatch(r"[0-9]+", text, re.ASCII):
-        return None
-    return int(text)
-
-
-PRICE_ERROR = "Price must be a number greater than zero (example: 25 or 12.50)."
-STOCK_ERROR = "Stock must be a whole number, zero or more (example: 30)."
 
 
 # ==================== PRODUCT GRID (2 COLUMNS) ====================
 
-def show_product_grid(products, select_key=None, prefix="grid"):
+def show_product_grid(products, select_key=None, prefix="grid", panel=None):
     # select_key=None  -> display only (no buttons)
-    # select_key="..." -> each card gets a Select button that saves
-    #                     the chosen product id in that session key.
+    # select_key="..." -> each card gets a Select button.
+    # panel            -> a function that draws the controls. It is
+    #                     drawn RIGHT BELOW the row of the chosen product.
     product_ids = list(products.keys())
 
     if not product_ids:
@@ -302,13 +319,10 @@ def show_product_grid(products, select_key=None, prefix="grid"):
     chosen = st.session_state[select_key] if select_key else None
 
     for start in range(0, len(product_ids), 2):
+        row_ids = product_ids[start:start + 2]
         row = st.columns(2)
 
-        for offset in range(2):
-            if start + offset >= len(product_ids):
-                break
-
-            product_id = product_ids[start + offset]
+        for offset, product_id in enumerate(row_ids):
             item = products[product_id]
 
             with row[offset]:
@@ -318,7 +332,7 @@ def show_product_grid(products, select_key=None, prefix="grid"):
                 if item["stock"] <= 0:
                     stock_text = "Out of stock"
                 else:
-                    stock_text = f"Available stock: {item['stock']}"
+                    stock_text = f"Stock: {item['stock']}"
 
                 show_html(f"""
                     <div class="{card_class}">
@@ -335,56 +349,228 @@ def show_product_grid(products, select_key=None, prefix="grid"):
                         st.session_state[select_key] = product_id
                         st.session_state.pending_add = None
                         st.session_state.pending_admin = None
+                        st.session_state.draft_qty = 1
+                        st.session_state.draft_stock = item["stock"]
                         st.rerun()
 
+        # The panel opens directly under the row that holds the chosen product.
+        if panel is not None and chosen in row_ids:
+            panel(chosen)
 
-# ==================== ADMIN CONFIRMATION BOX ====================
 
-def show_admin_confirmation():
+# ==================== CUSTOMER PANELS ====================
+
+def search_panel(product_id):
+    item = st.session_state.customer_products[product_id]
+
+    with st.container(border=True):
+        show_html('<span class="slide-panel"></span>')
+        st.subheader(item["name"])
+        st.write(f"Price: **{money(item['price'])}**")
+        st.write(f"Available stock: **{item['stock']}**")
+
+        if item["stock"] <= 0:
+            st.error("This product is currently out of stock.")
+        elif st.button("Go to Add to Cart", type="primary", key="search_to_add"):
+            # Keep the chosen product and open the Add to Cart page.
+            st.session_state.page = "customer_add"
+            st.session_state.pending_add = None
+            st.session_state.draft_qty = 1
+            st.rerun()
+
+
+def add_panel(product_id):
+    item = st.session_state.customer_products[product_id]
+    cart = st.session_state.customer_cart
+
+    with st.container(border=True):
+        show_html('<span class="slide-panel"></span>')
+        st.subheader(f"Add {item['name']} to cart")
+        show_message()
+
+        if item["stock"] <= 0:
+            st.error("This product is currently out of stock.")
+            return
+
+        pending = st.session_state.pending_add
+
+        if pending is None:
+            # Step 1: choose the quantity with - and +
+            st.session_state.draft_qty = max(1, min(st.session_state.draft_qty, item["stock"]))
+
+            st.write(f"Price: **{money(item['price'])}**  |  Available: **{item['stock']}**")
+            quantity = stepper("draft_qty", 1, item["stock"], "qty")
+            st.write(f"Total: **{money(item['price'] * quantity)}**")
+
+            if st.button("Add to Cart", type="primary", key="add_continue"):
+                st.session_state.pending_add = {"qty": quantity}
+                st.rerun()
+
+        else:
+            # Step 2: confirm
+            st.markdown("**Please confirm**")
+            st.write(f"Product: **{item['name']}**")
+            st.write(f"Quantity: **{pending['qty']}**")
+            st.write(f"Total: **{money(item['price'] * pending['qty'])}**")
+
+            cancel_col, confirm_col = st.columns(2)
+
+            with cancel_col:
+                if st.button("Cancel", key="add_cancel"):
+                    st.session_state.pending_add = None
+                    st.rerun()
+
+            with confirm_col:
+                if st.button("Confirm", type="primary", key="add_confirm"):
+                    qty = pending["qty"]
+
+                    if qty > item["stock"]:
+                        set_message("error", "Not enough stock available. Please choose a smaller quantity.")
+                    else:
+                        cart[product_id] = cart.get(product_id, 0) + qty
+                        item["stock"] -= qty
+                        set_message("success", f"{qty} x {item['name']} added to your cart. "
+                                               f"Items in cart: {cart_count()}")
+
+                    st.session_state.pending_add = None
+                    st.session_state.draft_qty = 1
+                    st.rerun()
+
+
+# ==================== ADMIN PANELS ====================
+
+def admin_confirm_block(product_id):
     pending = st.session_state.pending_admin
     products = st.session_state.admin_products
-    product_id = pending["id"]
     item = products[product_id]
     action = pending["action"]
 
-    with st.container(border=True):
-        st.subheader("Please confirm")
+    st.markdown("**Please confirm**")
 
-        if action == "delete":
-            st.write(f"Delete **{item['name']}** from the product list?")
-        elif action == "price":
-            st.write(f"Update the price of **{item['name']}**?")
-            st.write(f"Previous price: **{money(item['price'])}**")
-            st.write(f"New price: **{money(pending['value'])}**")
-        elif action == "stock":
-            st.write(f"Update the stock of **{item['name']}**?")
-            st.write(f"Previous stock: **{item['stock']}**")
-            st.write(f"New stock: **{pending['value']}**")
+    if action == "delete":
+        st.write(f"Delete **{item['name']}** from the product list?")
+    elif action == "price":
+        st.write(f"Product: **{item['name']}**")
+        st.write(f"Previous price: **{money(item['price'])}**")
+        st.write(f"New price: **{money(pending['value'])}**")
+    elif action == "stock":
+        st.write(f"Product: **{item['name']}**")
+        st.write(f"Previous stock: **{item['stock']}**")
+        st.write(f"New stock: **{pending['value']}**")
 
-        cancel_col, confirm_col = st.columns(2)
+    cancel_col, confirm_col = st.columns(2)
 
-        with cancel_col:
-            if st.button("Cancel", key="admin_cancel"):
-                st.session_state.pending_admin = None
-                st.rerun()
+    with cancel_col:
+        if st.button("Cancel", key="admin_cancel"):
+            st.session_state.pending_admin = None
+            st.rerun()
 
-        with confirm_col:
-            if st.button("Confirm", type="primary", key="admin_confirm"):
-                name = item["name"]
+    with confirm_col:
+        if st.button("Confirm", type="primary", key="admin_confirm"):
+            name = item["name"]
 
-                if action == "delete":
-                    del products[product_id]
-                    set_message("success", f"{name} was deleted.")
-                elif action == "price":
-                    item["price"] = pending["value"]      # only price changes
-                    set_message("success", f"Price of {name} updated to {money(pending['value'])}.")
-                elif action == "stock":
-                    item["stock"] = pending["value"]      # only stock changes
-                    set_message("success", f"Stock of {name} updated to {pending['value']}.")
-
-                st.session_state.pending_admin = None
+            if action == "delete":
+                del products[product_id]
                 st.session_state.selected_admin = None
+                set_message("success", f"{name} was deleted.")
+            elif action == "price":
+                item["price"] = pending["value"]          # only the price changes
+                set_message("success", f"Price of {name} updated to {money(pending['value'])}.")
+            elif action == "stock":
+                item["stock"] = pending["value"]          # only the stock changes
+                st.session_state.draft_stock = pending["value"]
+                set_message("success", f"Stock of {name} updated to {pending['value']}.")
+
+            st.session_state.pending_admin = None
+            st.rerun()
+
+
+def delete_panel(product_id):
+    item = st.session_state.admin_products[product_id]
+
+    with st.container(border=True):
+        show_html('<span class="slide-panel"></span>')
+        st.subheader(f"Delete {item['name']}")
+        show_message()
+
+        if st.session_state.pending_admin is not None:
+            admin_confirm_block(product_id)
+        else:
+            st.write(f"Selected product: **{item['name']}**")
+            if st.button("Delete Selected Product", type="primary", key="adel_go"):
+                st.session_state.pending_admin = {"action": "delete"}
                 st.rerun()
+
+
+def price_panel(product_id):
+    item = st.session_state.admin_products[product_id]
+
+    with st.container(border=True):
+        show_html('<span class="slide-panel"></span>')
+        st.subheader(f"Update price: {item['name']}")
+        show_message()
+
+        if st.session_state.pending_admin is not None:
+            admin_confirm_block(product_id)
+        else:
+            st.write(f"Current price: **{money(item['price'])}**")
+
+            # number_input only accepts numbers and has its own - and + buttons.
+            new_price = st.number_input(
+                "New price (₹)",
+                min_value=0.01,
+                value=float(item["price"]),
+                step=1.0,
+                format="%.2f",
+                key=f"price_input_{product_id}_{item['price']}",
+            )
+            new_price = round(float(new_price), 2)
+
+            if st.button("Review Price Update", type="primary", key="price_review"):
+                if new_price <= 0:
+                    st.error("Price must be greater than zero.")
+                elif new_price == item["price"]:
+                    st.error("The new price is the same as the current price.")
+                else:
+                    st.session_state.pending_admin = {"action": "price", "value": new_price}
+                    st.rerun()
+
+
+def stock_panel(product_id):
+    item = st.session_state.admin_products[product_id]
+
+    with st.container(border=True):
+        show_html('<span class="slide-panel"></span>')
+        st.subheader(f"Update stock: {item['name']}")
+        show_message()
+
+        if st.session_state.pending_admin is not None:
+            admin_confirm_block(product_id)
+        else:
+            st.write(f"Current stock: **{item['stock']}**")
+
+            new_stock = stepper("draft_stock", 0, None, "stock")
+
+            ten_minus, ten_plus = st.columns(2)
+
+            with ten_minus:
+                if st.button("− 10", key="stock_minus10", disabled=new_stock <= 0):
+                    st.session_state.draft_stock = max(0, new_stock - 10)
+                    st.rerun()
+
+            with ten_plus:
+                if st.button("+ 10", key="stock_plus10"):
+                    st.session_state.draft_stock = new_stock + 10
+                    st.rerun()
+
+            if st.button("Review Stock Update", type="primary", key="stock_review"):
+                if new_stock < 0:
+                    st.error("Stock cannot be negative.")
+                elif new_stock == item["stock"]:
+                    st.error("The new stock is the same as the current stock.")
+                else:
+                    st.session_state.pending_admin = {"action": "stock", "value": new_stock}
+                    st.rerun()
 
 
 # ==================== HOME PAGE ====================
@@ -409,19 +595,14 @@ if page == "home":
 
     st.subheader("Choose Your Preference")
 
-    first, second, third = st.columns(3)
+    if st.button("🛒 Customer", type="primary", key="home_customer"):
+        start_customer()
 
-    with first:
-        if st.button("🛒 Customer", type="primary", key="home_customer"):
-            start_customer()
+    if st.button("🧑‍💼 Admin", key="home_admin"):
+        start_admin()
 
-    with second:
-        if st.button("🧑‍💼 Admin", key="home_admin"):
-            start_admin()
-
-    with third:
-        if st.button("🚪 Exit", key="home_exit"):
-            go_to("exit")
+    if st.button("🚪 Exit", key="home_exit"):
+        go_to("exit")
 
     show_html('<div class="footer-note">Designed &amp; Deployed by Hari</div>')
 
@@ -442,7 +623,6 @@ elif page == "exit":
 elif page == "customer":
 
     show_header("Fresh choices. Simple shopping.")
-    show_message()
 
     st.caption(f"Items in cart: {cart_count()}")
     st.subheader("Customer Menu")
@@ -485,30 +665,11 @@ elif page == "customer_search":
     if st.button("← Back to Customer Menu", key="search_back"):
         go_to("customer")
 
-    products = st.session_state.customer_products
-
     st.subheader("Browse and select a product")
-    st.caption("Look through the product cards and press Select on the one you want.")
+    st.caption("Press Select on a product. Its details open right below it.")
 
-    show_product_grid(products, "selected_customer", "search")
-
-    selected_id = st.session_state.selected_customer
-
-    if selected_id in products:
-        item = products[selected_id]
-
-        show_html('<hr class="section-line">')
-        st.subheader(f"Selected: {item['name']}")
-        st.write(f"Price: **{money(item['price'])}**")
-        st.write(f"Available stock: **{item['stock']}**")
-
-        if item["stock"] <= 0:
-            st.error("This product is currently out of stock.")
-        elif st.button("Go to Add to Cart", type="primary", key="search_to_add"):
-            # Keep the selected product and open the Add to Cart page.
-            st.session_state.page = "customer_add"
-            st.session_state.pending_add = None
-            st.rerun()
+    show_product_grid(st.session_state.customer_products,
+                      "selected_customer", "search", search_panel)
 
 
 # ==================== CUSTOMER: ADD TO CART ====================
@@ -520,78 +681,16 @@ elif page == "customer_add":
     if st.button("← Back to Customer Menu", key="add_back"):
         go_to("customer")
 
-    show_message()
-
     products = st.session_state.customer_products
-    cart = st.session_state.customer_cart
 
     st.caption(f"Items in cart: {cart_count()}")
     st.subheader("Choose a product")
-    st.caption("Press Select on a product, then scroll down to choose the quantity.")
+    st.caption("Press Select on a product. The quantity box opens right below it.")
 
-    show_product_grid(products, "selected_customer", "add")
+    if st.session_state.selected_customer not in products:
+        show_message()
 
-    selected_id = st.session_state.selected_customer
-
-    if selected_id in products:
-        item = products[selected_id]
-
-        show_html('<hr class="section-line">')
-        st.subheader(f"Add {item['name']} to cart")
-
-        pending = st.session_state.pending_add
-
-        if pending is not None:
-            # Step 2: ask for confirmation.
-            with st.container(border=True):
-                st.subheader("Please confirm")
-                st.write(f"Product: **{item['name']}**")
-                st.write(f"Quantity: **{pending['qty']}**")
-                st.write(f"Total: **{money(item['price'] * pending['qty'])}**")
-
-                cancel_col, confirm_col = st.columns(2)
-
-                with cancel_col:
-                    if st.button("Cancel", key="add_cancel"):
-                        st.session_state.pending_add = None
-                        st.rerun()
-
-                with confirm_col:
-                    if st.button("Confirm", type="primary", key="add_confirm"):
-                        qty = pending["qty"]
-
-                        if qty > item["stock"]:
-                            set_message("error", "Not enough stock available. Please choose a smaller quantity.")
-                        else:
-                            cart[selected_id] = cart.get(selected_id, 0) + qty
-                            item["stock"] -= qty
-                            set_message("success", f"{qty} x {item['name']} added to your cart.")
-
-                        st.session_state.pending_add = None
-                        st.session_state.selected_customer = None
-                        st.rerun()
-
-        elif item["stock"] <= 0:
-            st.error("This product is currently out of stock.")
-
-        else:
-            # Step 1: choose quantity. The key contains the stock so the
-            # box is rebuilt whenever stock changes.
-            quantity = st.number_input(
-                "Choose quantity",
-                min_value=1,
-                max_value=int(item["stock"]),
-                value=1,
-                step=1,
-                key=f"qty_{selected_id}_{item['stock']}",
-            )
-
-            st.write(f"Price: **{money(item['price'])}**")
-            st.write(f"Total: **{money(item['price'] * quantity)}**")
-
-            if st.button("Add to Cart", type="primary", key="add_continue"):
-                st.session_state.pending_add = {"qty": int(quantity)}
-                st.rerun()
+    show_product_grid(products, "selected_customer", "add", add_panel)
 
 
 # ==================== CUSTOMER: CART ====================
@@ -744,7 +843,6 @@ elif page == "checkout":
 elif page == "admin":
 
     show_header("Admin Dashboard")
-    show_message()
 
     st.subheader("Admin Menu")
 
@@ -800,30 +898,29 @@ elif page == "admin_add":
 
     with st.form(f"add_product_form_{count}"):
         product_name = st.text_input("Product name", placeholder="Enter product name")
-        product_price = st.text_input("Price (₹)", placeholder="Enter product price")
-        product_stock = st.text_input("Available stock", placeholder="Enter stock quantity")
+        product_price = st.number_input("Price (₹)", min_value=0.01, value=10.0,
+                                        step=1.0, format="%.2f")
+        product_stock = st.number_input("Available stock", min_value=0, value=10, step=1)
         submitted = st.form_submit_button("Add Product", type="primary")
 
     if submitted:
         name = product_name.strip()
         existing_names = [p["name"].strip().lower() for p in products.values()]
-        price_value = parse_price(product_price)
-        stock_value = parse_stock(product_stock)
 
         if not name:
             st.error("Product name cannot be empty.")
         elif name.lower() in existing_names:
             st.error("This product already exists. Please use a different name.")
-        elif price_value is None:
-            st.error(PRICE_ERROR)
-        elif stock_value is None:
-            st.error(STOCK_ERROR)
+        elif product_price <= 0:
+            st.error("Price must be greater than zero.")
+        elif product_stock < 0:
+            st.error("Stock cannot be negative.")
         else:
             new_id = st.session_state.next_product_id
             products[new_id] = {
                 "name": name.upper(),
-                "price": price_value,
-                "stock": stock_value,
+                "price": round(float(product_price), 2),
+                "stock": int(product_stock),
                 "art": "unknown",          # question-mark picture
             }
             st.session_state.next_product_id += 1
@@ -845,24 +942,15 @@ elif page == "admin_delete":
     if st.button("← Back to Admin Panel", key="adel_back"):
         go_to("admin")
 
-    show_message()
-
     products = st.session_state.admin_products
 
     st.subheader("Select a product to delete")
-    show_product_grid(products, "selected_admin", "adel")
+    st.caption("Press Select on a product. The delete button opens right below it.")
 
-    selected_id = st.session_state.selected_admin
+    if st.session_state.selected_admin not in products:
+        show_message()
 
-    if selected_id in products:
-        show_html('<hr class="section-line">')
-        st.write(f"Selected product: **{products[selected_id]['name']}**")
-
-        if st.session_state.pending_admin is not None:
-            show_admin_confirmation()
-        elif st.button("Delete Selected Product", type="primary", key="adel_go"):
-            st.session_state.pending_admin = {"action": "delete", "id": selected_id}
-            st.rerun()
+    show_product_grid(products, "selected_admin", "adel", delete_panel)
 
 
 # ==================== ADMIN: UPDATE PRICE ====================
@@ -874,39 +962,15 @@ elif page == "admin_price":
     if st.button("← Back to Admin Panel", key="aprice_back"):
         go_to("admin")
 
-    show_message()
-
     products = st.session_state.admin_products
 
     st.subheader("Select a product")
-    show_product_grid(products, "selected_admin", "aprice")
+    st.caption("Press Select on a product. The price box opens right below it.")
 
-    selected_id = st.session_state.selected_admin
+    if st.session_state.selected_admin not in products:
+        show_message()
 
-    if selected_id in products:
-        item = products[selected_id]
-
-        show_html('<hr class="section-line">')
-        st.write(f"Selected product: **{item['name']}**")
-        st.write(f"Previous price: **{money(item['price'])}**")
-
-        if st.session_state.pending_admin is not None:
-            show_admin_confirmation()
-        else:
-            with st.form(f"price_form_{selected_id}"):
-                new_price = st.text_input("Enter updated price (₹)", placeholder="Enter new price")
-                submitted = st.form_submit_button("Review Price Update", type="primary")
-
-            if submitted:
-                price_value = parse_price(new_price)
-
-                if price_value is None:
-                    st.error(PRICE_ERROR)
-                else:
-                    st.session_state.pending_admin = {
-                        "action": "price", "id": selected_id, "value": price_value,
-                    }
-                    st.rerun()
+    show_product_grid(products, "selected_admin", "aprice", price_panel)
 
 
 # ==================== ADMIN: UPDATE STOCK ====================
@@ -918,36 +982,12 @@ elif page == "admin_stock":
     if st.button("← Back to Admin Panel", key="astock_back"):
         go_to("admin")
 
-    show_message()
-
     products = st.session_state.admin_products
 
     st.subheader("Select a product")
-    show_product_grid(products, "selected_admin", "astock")
+    st.caption("Press Select on a product. The stock box opens right below it.")
 
-    selected_id = st.session_state.selected_admin
+    if st.session_state.selected_admin not in products:
+        show_message()
 
-    if selected_id in products:
-        item = products[selected_id]
-
-        show_html('<hr class="section-line">')
-        st.write(f"Selected product: **{item['name']}**")
-        st.write(f"Previous stock: **{item['stock']}**")
-
-        if st.session_state.pending_admin is not None:
-            show_admin_confirmation()
-        else:
-            with st.form(f"stock_form_{selected_id}"):
-                new_stock = st.text_input("Enter updated stock quantity", placeholder="Enter a whole number")
-                submitted = st.form_submit_button("Review Stock Update", type="primary")
-
-            if submitted:
-                stock_value = parse_stock(new_stock)
-
-                if stock_value is None:
-                    st.error(STOCK_ERROR)
-                else:
-                    st.session_state.pending_admin = {
-                        "action": "stock", "id": selected_id, "value": stock_value,
-                    }
-                    st.rerun()
+    show_product_grid(products, "selected_admin", "astock", stock_panel)
