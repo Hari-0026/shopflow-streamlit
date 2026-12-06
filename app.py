@@ -126,7 +126,7 @@ DEFAULT_PRODUCTS = {
 st.markdown("""
 <style>
 .stApp { background: linear-gradient(135deg, #f0fdf4 0%, #effaff 100%); color: #173b2b; }
-.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 720px; }
+.block-container { padding-top: 4rem; padding-bottom: 3rem; max-width: 720px; }
 h1, h2, h3, h4, p, label, li, .stMarkdown, [data-testid="stCaptionContainer"] { color: #173b2b; }
 .shop-title { color: #14532d; font-size: 2.3rem; font-weight: 850; letter-spacing: -1px; line-height: 1.15; margin: 0; }
 .deployed-line { color: #28734b; font-size: 1rem; font-weight: 650; margin-top: 5px; margin-bottom: 7px; }
@@ -159,6 +159,11 @@ div.stButton > button:hover, div.stFormSubmitButton > button:hover { border-colo
 div.stButton > button[kind="primary"], div.stFormSubmitButton > button[kind="primary"], button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"] { background: #166534 !important; border-color: #166534 !important; color: #ffffff !important; }
 div.stButton > button[kind="primary"]:hover, div.stFormSubmitButton > button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover { background: #15803d !important; border-color: #15803d !important; color: #ffffff !important; }
 div.stButton > button:disabled { background: #e5e7eb !important; color: #4b5563 !important; border-color: #d1d5db !important; }
+/* Make success message text white */
+[data-testid="stAlert"] p {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
 
 /* Keep columns side by side, even on a phone */
 [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 0.6rem !important; }
@@ -1010,3 +1015,4 @@ elif page == "admin_stock":
 
     show_product_grid(products, "selected_admin", "astock", stock_panel)
         
+
