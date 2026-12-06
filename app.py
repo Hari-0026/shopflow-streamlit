@@ -11,15 +11,70 @@ st.set_page_config(
 )
 
 
-# -------------------- DEFAULT PRODUCTS --------------------
+# -------------------- PRODUCT INFORMATION --------------------
+
+BASKET_IMAGE = (
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Food_basket.jpg"
+)
+
+MILK_IMAGE = (
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Glass_milk_bottles.jpg"
+)
+
+COLA_IMAGE = (
+    "https://www.coca-cola.com/content/dam/onexp/us/en/brands/"
+    "coca-cola-original/en_coca-cola-original-taste-20-oz_750x750_v1.jpg"
+)
+
+CHIPS_IMAGE = (
+    "https://i5.walmartimages.com/seo/Lay-s-Potato-Chips-Classic-"
+    "1-5-Ounce-Pack-of-64_3b88047a-b176-476c-b2a5-"
+    "1e6a2fad7a4a.8444c04b5cd8a1af6608588e59c90bb6.jpeg"
+)
+
 
 DEFAULT_PRODUCTS = {
-    1: {"name": "MILK", "price": 40.0, "stock": 20, "image": "🥛"},
-    2: {"name": "EGG", "price": 7.0, "stock": 70, "image": "🥚"},
-    3: {"name": "WATER BOTTLE", "price": 20.0, "stock": 50, "image": "💧"},
-    4: {"name": "SOFT DRINK", "price": 20.0, "stock": 40, "image": "🥤"},
-    5: {"name": "COOKIES", "price": 10.0, "stock": 65, "image": "🍪"},
-    6: {"name": "CHIPS", "price": 10.0, "stock": 75, "image": "🥔"}
+    1: {
+        "name": "MILK",
+        "price": 40.0,
+        "stock": 20,
+        "image": MILK_IMAGE
+    },
+
+    2: {
+        "name": "EGG",
+        "price": 7.0,
+        "stock": 70,
+        "image": "🥚"
+    },
+
+    3: {
+        "name": "WATER BOTTLE",
+        "price": 20.0,
+        "stock": 50,
+        "image": "💧"
+    },
+
+    4: {
+        "name": "SOFT DRINK",
+        "price": 20.0,
+        "stock": 40,
+        "image": COLA_IMAGE
+    },
+
+    5: {
+        "name": "COOKIES",
+        "price": 10.0,
+        "stock": 65,
+        "image": "🍪"
+    },
+
+    6: {
+        "name": "CHIPS",
+        "price": 10.0,
+        "stock": 75,
+        "image": CHIPS_IMAGE
+    }
 }
 
 
@@ -29,102 +84,108 @@ st.markdown("""
 <style>
 
 .stApp {
-    background: linear-gradient(135deg, #f0fdf4, #effaff);
+    background: linear-gradient(135deg, #f0fdf4, #eaf8ff);
     color: #173b2b;
 }
 
 .block-container {
+    max-width: 1100px;
     padding-top: 1.5rem;
     padding-bottom: 3rem;
-    max-width: 1150px;
 }
 
-h1, h2, h3, h4, p {
-    color: #14532d;
+h1, h2, h3, h4 {
+    color: #14532d !important;
+}
+
+p, label {
+    color: #285d40;
 }
 
 .shop-title {
-    color: #14532d;
-    font-size: 2.35rem;
+    color: #14532d !important;
+    font-size: 2.4rem;
     font-weight: 850;
     letter-spacing: -1px;
     margin-bottom: 0;
 }
 
 .deployed-line {
-    color: #28734b;
-    font-size: 0.98rem;
-    font-weight: 650;
-    margin-top: 4px;
-    margin-bottom: 8px;
+    color: #28734b !important;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 3px;
 }
 
 .shop-tagline {
-    color: #39835c !important;
-    font-size: 0.98rem;
-    margin-top: 2px;
+    color: #397b58 !important;
+    font-size: 1rem;
+    margin-top: 7px;
 }
 
 .section-line {
-    border: 0;
+    border: none;
     border-top: 2px solid #a7e7bd;
-    margin: 12px 0 22px 0;
+    margin: 18px 0 25px 0;
 }
 
 .welcome-box {
     background: linear-gradient(120deg, #dcfce7, #e0f2fe);
-    border: 1px solid #bbf7d0;
+    border: 1px solid #a7e7bd;
     border-radius: 22px;
-    padding: 22px 18px;
-    margin: 12px 0 20px 0;
-}
-
-.welcome-art {
-    font-size: clamp(2.5rem, 9vw, 5rem);
-    text-align: center;
-    line-height: 1.5;
-    padding: 10px 0;
+    padding: 20px;
+    margin: 15px 0 25px 0;
 }
 
 .welcome-heading {
     color: #14532d !important;
+    font-size: 1.8rem;
+    font-weight: 850;
     text-align: center;
-    font-size: 1.65rem;
-    font-weight: 800;
-    margin: 4px 0 8px 0;
+    margin-top: 12px;
 }
 
 .welcome-description {
     color: #315c45 !important;
     text-align: center;
+    line-height: 1.7;
     font-size: 1rem;
-    line-height: 1.6;
-    margin: 0 auto;
-    max-width: 760px;
+    max-width: 750px;
+    margin: auto;
 }
 
 .product-card {
     background: #ffffff;
-    border: 1px solid #c8efd6;
+    border: 1px solid #b9e8ca;
     border-radius: 17px;
-    padding: 14px 10px 13px 10px;
+    padding: 13px;
     text-align: center;
-    min-height: 145px;
+    min-height: 190px;
     box-shadow: 0 3px 12px rgba(20, 83, 45, 0.07);
-    margin-bottom: 8px;
 }
 
-.product-picture {
-    font-size: 3.1rem;
-    line-height: 1.4;
-    min-height: 68px;
+.product-image-area {
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image-area img {
+    max-height: 115px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.product-emoji {
+    font-size: 4rem;
 }
 
 .product-name {
     color: #14532d !important;
-    font-weight: 800;
+    font-weight: 850;
     font-size: 1rem;
-    margin-top: 4px;
+    margin-top: 7px;
 }
 
 .product-info {
@@ -137,11 +198,11 @@ h1, h2, h3, h4, p {
     text-align: center;
     color: #54806a !important;
     font-size: 0.9rem;
-    padding-top: 22px;
+    padding-top: 25px;
 }
 
 
-/* FORM LABELS AND INPUT TEXT */
+/* FORM LABELS */
 
 [data-testid="stWidgetLabel"] p,
 [data-testid="stWidgetLabel"] label,
@@ -150,13 +211,16 @@ h1, h2, h3, h4, p {
 .stSelectbox label,
 .stTextArea label {
     color: #14532d !important;
-    font-weight: 700 !important;
+    font-weight: 750 !important;
     opacity: 1 !important;
 }
 
+
+/* INPUT BOXES */
+
 div[data-baseweb="input"],
 div[data-baseweb="textarea"] {
-    background-color: #ffffff !important;
+    background: #ffffff !important;
     border: 1px solid #86cfa2 !important;
     border-radius: 10px !important;
 }
@@ -165,7 +229,7 @@ div[data-baseweb="input"] input,
 div[data-baseweb="textarea"] textarea,
 .stTextInput input,
 .stNumberInput input {
-    background-color: #ffffff !important;
+    background: #ffffff !important;
     color: #173b2b !important;
     -webkit-text-fill-color: #173b2b !important;
     caret-color: #14532d !important;
@@ -181,12 +245,12 @@ textarea::placeholder {
 [data-testid="stForm"] {
     border: 1px solid #b7dfc5 !important;
     border-radius: 16px !important;
-    background: rgba(255,255,255,0.5) !important;
-    padding: 16px !important;
+    background: rgba(255,255,255,0.65) !important;
+    padding: 17px !important;
 }
 
 
-/* BUTTON DESIGN */
+/* BUTTONS */
 
 div.stButton > button,
 div.stFormSubmitButton > button {
@@ -194,14 +258,14 @@ div.stFormSubmitButton > button {
     border: 1px solid #86efac !important;
     background: #dcfce7 !important;
     color: #14532d !important;
-    font-weight: 700 !important;
-    min-height: 2.55rem;
+    font-weight: 750 !important;
+    min-height: 2.6rem;
 }
 
 div.stButton > button:hover,
 div.stFormSubmitButton > button:hover {
-    border-color: #38bdf8 !important;
     background: #e0f2fe !important;
+    border-color: #38bdf8 !important;
     color: #075985 !important;
 }
 
@@ -215,8 +279,48 @@ div.stFormSubmitButton > button[kind="primary"] {
 div.stButton > button[kind="primary"]:hover,
 div.stFormSubmitButton > button[kind="primary"]:hover {
     background: #15803d !important;
-    border-color: #15803d !important;
     color: #ffffff !important;
+}
+
+
+/* DIALOG - IMPORTANT TEXT VISIBILITY FIX */
+
+div[role="dialog"],
+div[data-testid="stDialog"] {
+    background: #f0fdf4 !important;
+    color: #14532d !important;
+    border: 1px solid #86cfa2 !important;
+    border-radius: 18px !important;
+}
+
+div[role="dialog"] > div,
+div[data-testid="stDialog"] > div {
+    background: #f0fdf4 !important;
+    color: #14532d !important;
+}
+
+div[role="dialog"] *,
+div[data-testid="stDialog"] * {
+    color: #14532d !important;
+}
+
+div[role="dialog"] button[kind="primary"],
+div[data-testid="stDialog"] button[kind="primary"] {
+    background: #166534 !important;
+    border: 1px solid #166534 !important;
+    color: #ffffff !important;
+}
+
+div[role="dialog"] button[kind="primary"] *,
+div[data-testid="stDialog"] button[kind="primary"] * {
+    color: #ffffff !important;
+}
+
+div[role="dialog"] button:not([kind="primary"]),
+div[data-testid="stDialog"] button:not([kind="primary"]) {
+    background: #dcfce7 !important;
+    color: #14532d !important;
+    border: 1px solid #86cfa2 !important;
 }
 
 </style>
@@ -249,6 +353,8 @@ if "selected_admin_product" not in st.session_state:
 if "checkout_done" not in st.session_state:
     st.session_state.checkout_done = False
 
+
+# -------------------- COMMON FUNCTIONS --------------------
 
 def money(value):
     return f"₹{value:,.2f}"
@@ -320,7 +426,7 @@ def start_admin():
 
 # -------------------- PRODUCT GRID --------------------
 
-def product_grid(products, mode):
+def product_grid(products, selection=None):
 
     product_ids = list(products.keys())
 
@@ -328,60 +434,87 @@ def product_grid(products, mode):
         st.info("There are no products available.")
         return
 
-    columns = st.columns(3)
+    # Two columns: left and right product cards
+
+    columns = st.columns(2)
 
     for index, product_id in enumerate(product_ids):
 
         item = products[product_id]
 
-        with columns[index % 3]:
+        with columns[index % 2]:
 
-            card_html = (
-                '<div class="product-card">'
-                f'<div class="product-picture">{item.get("image", "❔")}</div>'
-                f'<div class="product-name">{item["name"]}</div>'
-                f'<div class="product-info">{money(item["price"])}</div>'
-                f'<div class="product-info">Available stock: {item["stock"]}</div>'
-                '</div>'
-            )
+            with st.container(border=True):
 
-            st.markdown(card_html, unsafe_allow_html=True)
+                image_value = item.get("image", "❔")
 
-            if mode == "customer":
+                if isinstance(image_value, str) and image_value.startswith("http"):
 
-                if st.button(
-                    "Select product",
-                    key=f"customer_select_{product_id}",
-                    use_container_width=True
-                ):
+                    st.image(
+                        image_value,
+                        width=145
+                    )
 
-                    st.session_state.selected_customer_product = product_id
-                    st.session_state.page = "customer_add"
-                    st.rerun()
+                else:
 
-            elif mode == "admin":
+                    st.markdown(
+                        f'<div class="product-emoji">{image_value}</div>',
+                        unsafe_allow_html=True
+                    )
 
-                if st.button(
-                    "Select product",
-                    key=f"admin_select_{product_id}",
-                    use_container_width=True
-                ):
+                st.markdown(
+                    f'<div class="product-name">{item["name"]}</div>',
+                    unsafe_allow_html=True
+                )
 
-                    st.session_state.selected_admin_product = product_id
-                    st.rerun()
+                st.markdown(
+                    f'<div class="product-info">{money(item["price"])}</div>',
+                    unsafe_allow_html=True
+                )
+
+                st.markdown(
+                    f'<div class="product-info">Available stock: {item["stock"]}</div>',
+                    unsafe_allow_html=True
+                )
+
+                if selection == "customer":
+
+                    if st.button(
+                        "Select Product",
+                        key=f"customer_select_{product_id}",
+                        use_container_width=True
+                    ):
+
+                        st.session_state.selected_customer_product = product_id
+                        st.session_state.page = "customer_add"
+                        st.rerun()
+
+                elif selection == "admin":
+
+                    if st.button(
+                        "Select Product",
+                        key=f"admin_select_{product_id}",
+                        use_container_width=True
+                    ):
+
+                        st.session_state.selected_admin_product = product_id
+                        st.rerun()
 
 
-# -------------------- CUSTOMER ADD CONFIRMATION --------------------
+# -------------------- CUSTOMER CONFIRMATION --------------------
 
-@st.dialog("Confirm adding to cart")
+@st.dialog("Confirm Adding to Cart")
 def confirm_add_dialog(product_id, quantity):
 
     products = st.session_state.customer_products
     item = products[product_id]
 
-    st.write(f"**Product:** {item['name']}")
-    st.write(f"**Quantity:** {quantity}")
-    st.write(f"**Total amount:** {money(item['price'] * quantity)}")
+    st.write(f"Product: **{item['name']}**")
+    st.write(f"Quantity: **{quantity}**")
+
+    st.write(
+        f"Total amount: **{money(item['price'] * quantity)}**"
+    )
 
     st.write("Do you want to add this product to your cart?")
 
@@ -423,7 +556,7 @@ def confirm_add_dialog(product_id, quantity):
 
 # -------------------- ADMIN CONFIRMATION --------------------
 
-@st.dialog("Confirm product change")
+@st.dialog("Confirm Product Change")
 def confirm_admin_dialog(action, product_id, new_value=None):
 
     products = st.session_state.admin_products
@@ -431,19 +564,19 @@ def confirm_admin_dialog(action, product_id, new_value=None):
 
     if action == "delete":
 
-        st.write(f"Delete **{item['name']}** from the product list?")
-        st.warning("This product will be removed from this admin session.")
+        st.write(f"Delete **{item['name']}**?")
+        st.write("This product will be removed from the admin list.")
 
     elif action == "price":
 
         st.write(f"Update the price of **{item['name']}**?")
-        st.write(f"Previous price: **{money(item['price'])}**")
+        st.write(f"Old price: **{money(item['price'])}**")
         st.write(f"New price: **{money(new_value)}**")
 
     elif action == "stock":
 
         st.write(f"Update the stock of **{item['name']}**?")
-        st.write(f"Previous stock: **{item['stock']}**")
+        st.write(f"Old stock: **{item['stock']}**")
         st.write(f"New stock: **{new_value}**")
 
     left, right = st.columns(2)
@@ -462,15 +595,19 @@ def confirm_admin_dialog(action, product_id, new_value=None):
         ):
 
             if action == "delete":
+
                 del products[product_id]
 
             elif action == "price":
+
                 products[product_id]["price"] = float(new_value)
 
             elif action == "stock":
+
                 products[product_id]["stock"] = int(new_value)
 
             st.session_state.selected_admin_product = None
+
             st.session_state.admin_message = (
                 "Product details updated successfully."
             )
@@ -502,20 +639,33 @@ if st.session_state.page == "home":
         unsafe_allow_html=True
     )
 
-    welcome_html = (
-        '<div class="welcome-box">'
-        '<div class="welcome-art">🧺<br>🥬　🍎　🥛　🥖</div>'
-        '<div class="welcome-heading">Welcome to ShopFlow</div>'
+    st.markdown(
+        '<div class="welcome-box">',
+        unsafe_allow_html=True
+    )
+
+    st.image(
+        BASKET_IMAGE,
+        width=360
+    )
+
+    st.markdown(
+        '<div class="welcome-heading">Welcome to ShopFlow</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
         '<p class="welcome-description">'
         'ShopFlow is a beginner-level Python project created to practise '
         'Python fundamentals. This web application is a demonstration of '
         'my original console-based project, redesigned using Streamlit.'
-        '</p></div>'
+        '</p>',
+        unsafe_allow_html=True
     )
 
-    st.markdown(welcome_html, unsafe_allow_html=True)
+    st.markdown("</div>", unsafe_allow_html=True)
 
-    st.subheader("Choose your preference")
+    st.subheader("Choose Your Preference")
 
     first, second, third = st.columns(3)
 
@@ -533,7 +683,7 @@ if st.session_state.page == "home":
     with second:
 
         if st.button(
-            "🧑‍💼 Admin",
+            "Admin",
             use_container_width=True
         ):
 
@@ -543,7 +693,7 @@ if st.session_state.page == "home":
     with third:
 
         if st.button(
-            "🚪 Exit",
+            "Exit",
             use_container_width=True
         ):
 
@@ -587,23 +737,23 @@ elif st.session_state.page == "customer":
 
     st.subheader("Customer Menu")
 
-    one, two, three = st.columns(3)
+    first, second, third = st.columns(3)
 
-    with one:
+    with first:
 
         if st.button("View Products", use_container_width=True):
 
             st.session_state.page = "customer_view"
             st.rerun()
 
-    with two:
+    with second:
 
         if st.button("Search Product", use_container_width=True):
 
             st.session_state.page = "customer_search"
             st.rerun()
 
-    with three:
+    with third:
 
         if st.button("Add to Cart", use_container_width=True):
 
@@ -620,14 +770,11 @@ elif st.session_state.page == "customer":
         go_home()
         st.rerun()
 
-    st.markdown(
-        '<hr class="section-line">',
-        unsafe_allow_html=True
-    )
+    st.markdown("---")
 
     st.subheader("Available Products")
 
-    product_grid(st.session_state.customer_products, "view")
+    product_grid(st.session_state.customer_products)
 
 
 # -------------------- CUSTOMER VIEW PRODUCTS --------------------
@@ -643,7 +790,7 @@ elif st.session_state.page == "customer_view":
 
     st.subheader("Our Products")
 
-    product_grid(st.session_state.customer_products, "view")
+    product_grid(st.session_state.customer_products)
 
 
 # -------------------- CUSTOMER SEARCH PRODUCT --------------------
@@ -657,13 +804,14 @@ elif st.session_state.page == "customer_search":
         st.session_state.page = "customer"
         st.rerun()
 
-    st.subheader("Choose a product from the list")
+    st.subheader("Choose a Product")
 
-    st.caption(
-        "Browse the product cards and select the item you want to add."
+    st.caption("Browse the product cards and select the item you want.")
+
+    product_grid(
+        st.session_state.customer_products,
+        selection="customer"
     )
-
-    product_grid(st.session_state.customer_products, "customer")
 
 
 # -------------------- CUSTOMER ADD TO CART --------------------
@@ -678,11 +826,14 @@ elif st.session_state.page == "customer_add":
         st.session_state.selected_customer_product = None
         st.rerun()
 
-    st.subheader("Choose a product")
+    st.subheader("Choose a Product")
 
     products = st.session_state.customer_products
 
-    product_grid(products, "customer")
+    product_grid(
+        products,
+        selection="customer"
+    )
 
     selected_id = st.session_state.selected_customer_product
 
@@ -690,21 +841,18 @@ elif st.session_state.page == "customer_add":
 
         item = products[selected_id]
 
-        st.markdown(
-            '<hr class="section-line">',
-            unsafe_allow_html=True
-        )
+        st.markdown("---")
 
         st.subheader(f"Add {item['name']}")
 
         if item["stock"] <= 0:
 
-            st.error("This product is currently out of stock.")
+            st.error("This product is out of stock.")
 
         else:
 
             quantity = st.number_input(
-                "Choose quantity",
+                "Choose Quantity",
                 min_value=1,
                 max_value=int(item["stock"]),
                 value=1,
@@ -718,7 +866,10 @@ elif st.session_state.page == "customer_add":
 
             if st.button("Continue", type="primary"):
 
-                confirm_add_dialog(selected_id, int(quantity))
+                confirm_add_dialog(
+                    selected_id,
+                    int(quantity)
+                )
 
 
 # -------------------- CUSTOMER CART --------------------
@@ -732,105 +883,4 @@ elif st.session_state.page == "cart":
         st.session_state.page = "customer"
         st.rerun()
 
-    products = st.session_state.customer_products
-    cart = st.session_state.customer_cart
-
-    st.subheader("Your Shopping Cart")
-
-    if not cart:
-
-        st.info("Your cart is empty.")
-
-    else:
-
-        grand_total = 0
-
-        for product_id in list(cart.keys()):
-
-            if product_id not in products:
-                continue
-
-            item = products[product_id]
-            quantity = cart[product_id]
-            line_total = item["price"] * quantity
-
-            grand_total += line_total
-
-            with st.container(border=True):
-
-                st.markdown(f"**{item['name']}**")
-
-                st.write(f"Unit price: {money(item['price'])}")
-                st.write(f"Quantity: {quantity}")
-                st.write(f"Line total: **{money(line_total)}**")
-
-                minus, plus, remove = st.columns(3)
-
-                with minus:
-
-                    if st.button(
-                        "− 1",
-                        key=f"minus_{product_id}",
-                        use_container_width=True
-                    ):
-
-                        if cart[product_id] > 1:
-                            cart[product_id] -= 1
-
-                        else:
-                            del cart[product_id]
-
-                        item["stock"] += 1
-                        st.rerun()
-
-                with plus:
-
-                    if st.button(
-                        "+ 1",
-                        key=f"plus_{product_id}",
-                        use_container_width=True
-                    ):
-
-                        if item["stock"] > 0:
-
-                            cart[product_id] += 1
-                            item["stock"] -= 1
-
-                        else:
-                            st.warning("No more stock available.")
-
-                        st.rerun()
-
-                with remove:
-
-                    if st.button(
-                        "Remove",
-                        key=f"remove_{product_id}",
-                        use_container_width=True
-                    ):
-
-                        item["stock"] += cart[product_id]
-                        del cart[product_id]
-                        st.rerun()
-
-        st.markdown("---")
-
-        st.subheader(f"Grand Total: {money(grand_total)}")
-
-        if st.button(
-            "Complete Order",
-            type="primary",
-            use_container_width=True
-        ):
-
-            st.session_state.page = "checkout"
-            st.rerun()
-
-
-# -------------------- CHECKOUT --------------------
-
-elif st.session_state.page == "checkout":
-
-    show_header("Customer / Checkout")
-
-    
+    products = st.session_state.customer_p
