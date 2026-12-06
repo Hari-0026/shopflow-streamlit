@@ -152,7 +152,7 @@ input::placeholder { color: #5f7467 !important; -webkit-text-fill-color: #5f7467
 [data-testid="stForm"] { border: 1px solid #b7dfc5 !important; border-radius: 16px !important; background: rgba(255,255,255,0.55) !important; padding: 16px !important; }
 
 /* ALL BUTTONS: same width (full), same height, same look */
-div.stButton, [data-testid="stButton"], div.stFormSubmitButton, [data-testid="stFormSubmitButton"] { width: 100% !important; }
+div.stButton, [data-testid="stButton"], div.stFormSubmitButton, [data-testid="stFormSubmitButton"], [data-testid="stElementContainer"]:has(.stButton), [data-testid="stElementContainer"]:has([data-testid="stButton"]), [data-testid="stElementContainer"]:has(.stFormSubmitButton), [data-testid="stElementContainer"]:has([data-testid="stFormSubmitButton"]), .element-container:has(.stButton), .element-container:has(.stFormSubmitButton) { width: 100% !important; max-width: 100% !important; }
 div.stButton > button, div.stFormSubmitButton > button, [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button { width: 100% !important; min-height: 3rem !important; height: 3rem !important; padding: 0 0.4rem !important; border-radius: 11px !important; border: 1px solid #4ade80 !important; background: #dcfce7 !important; color: #14532d !important; font-weight: 700 !important; font-size: 1rem !important; line-height: 1.1 !important; }
 div.stButton > button p, div.stFormSubmitButton > button p, [data-testid="stButton"] button p { margin: 0 !important; font-size: 1rem !important; color: inherit !important; }
 div.stButton > button:hover, div.stFormSubmitButton > button:hover { border-color: #0284c7 !important; background: #e0f2fe !important; color: #075985 !important; }
@@ -205,6 +205,24 @@ if st.session_state.page in CUSTOMER_PAGES and st.session_state.customer_product
     st.session_state.page = "home"
 if st.session_state.page in ADMIN_PAGES and st.session_state.admin_products is None:
     st.session_state.page = "home"
+
+
+# ==================== BUTTONS (all the same width) ====================
+
+def button(label, **kwargs):
+    # Every button stretches to the full width of its column / card.
+    # New Streamlit uses width="stretch"; older versions use use_container_width.
+    try:
+        return st.button(label, width="stretch", **kwargs)
+    except TypeError:
+        return st.button(label, use_container_width=True, **kwargs)
+
+
+def submit_button(label, **kwargs):
+    try:
+        return st.form_submit_button(label, width="stretch", **kwargs)
+    except TypeError:
+        return st.form_submit_button(label, use_container_width=True, **kwargs)
 
 
 # ==================== SMALL HELPERS ====================
@@ -287,7 +305,7 @@ def stepper(draft_key, low, high, name):
     minus_col, number_col, plus_col = st.columns(3)
 
     with minus_col:
-        if st.button("−", key=f"{name}_minus", disabled=value <= low):
+        if button("−", key=f"{name}_minus", disabled=value <= low):
             st.session_state[draft_key] = value - 1
             st.rerun()
 
@@ -296,7 +314,7 @@ def stepper(draft_key, low, high, name):
 
     with plus_col:
         at_top = high is not None and value >= high
-        if st.button("+", key=f"{name}_plus", disabled=at_top):
+        if button("+", key=f"{name}_plus", disabled=at_top):
             st.session_state[draft_key] = value + 1
             st.rerun()
 
@@ -345,7 +363,7 @@ def show_product_grid(products, select_key=None, prefix="grid", panel=None):
 
                 if select_key:
                     label = "✔ Selected" if product_id == chosen else "Select"
-                    if st.button(label, key=f"{prefix}_{product_id}"):
+                    if button(label, key=f"{prefix}_{product_id}"):
                         st.session_state[select_key] = product_id
                         st.session_state.pending_add = None
                         st.session_state.pending_admin = None
@@ -371,7 +389,7 @@ def search_panel(product_id):
 
         if item["stock"] <= 0:
             st.error("This product is currently out of stock.")
-        elif st.button("Go to Add to Cart", type="primary", key="search_to_add"):
+        elif button("Go to Add to Cart", type="primary", key="search_to_add"):
             # Keep the chosen product and open the Add to Cart page.
             st.session_state.page = "customer_add"
             st.session_state.pending_add = None
@@ -402,7 +420,7 @@ def add_panel(product_id):
             quantity = stepper("draft_qty", 1, item["stock"], "qty")
             st.write(f"Total: **{money(item['price'] * quantity)}**")
 
-            if st.button("Add to Cart", type="primary", key="add_continue"):
+            if button("Add to Cart", type="primary", key="add_continue"):
                 st.session_state.pending_add = {"qty": quantity}
                 st.rerun()
 
@@ -416,12 +434,12 @@ def add_panel(product_id):
             cancel_col, confirm_col = st.columns(2)
 
             with cancel_col:
-                if st.button("Cancel", key="add_cancel"):
+                if button("Cancel", key="add_cancel"):
                     st.session_state.pending_add = None
                     st.rerun()
 
             with confirm_col:
-                if st.button("Confirm", type="primary", key="add_confirm"):
+                if button("Confirm", type="primary", key="add_confirm"):
                     qty = pending["qty"]
 
                     if qty > item["stock"]:
@@ -461,12 +479,12 @@ def admin_confirm_block(product_id):
     cancel_col, confirm_col = st.columns(2)
 
     with cancel_col:
-        if st.button("Cancel", key="admin_cancel"):
+        if button("Cancel", key="admin_cancel"):
             st.session_state.pending_admin = None
             st.rerun()
 
     with confirm_col:
-        if st.button("Confirm", type="primary", key="admin_confirm"):
+        if button("Confirm", type="primary", key="admin_confirm"):
             name = item["name"]
 
             if action == "delete":
@@ -497,7 +515,7 @@ def delete_panel(product_id):
             admin_confirm_block(product_id)
         else:
             st.write(f"Selected product: **{item['name']}**")
-            if st.button("Delete Selected Product", type="primary", key="adel_go"):
+            if button("Delete Selected Product", type="primary", key="adel_go"):
                 st.session_state.pending_admin = {"action": "delete"}
                 st.rerun()
 
@@ -526,7 +544,7 @@ def price_panel(product_id):
             )
             new_price = round(float(new_price), 2)
 
-            if st.button("Review Price Update", type="primary", key="price_review"):
+            if button("Review Price Update", type="primary", key="price_review"):
                 if new_price <= 0:
                     st.error("Price must be greater than zero.")
                 elif new_price == item["price"]:
@@ -554,16 +572,16 @@ def stock_panel(product_id):
             ten_minus, ten_plus = st.columns(2)
 
             with ten_minus:
-                if st.button("− 10", key="stock_minus10", disabled=new_stock <= 0):
+                if button("− 10", key="stock_minus10", disabled=new_stock <= 0):
                     st.session_state.draft_stock = max(0, new_stock - 10)
                     st.rerun()
 
             with ten_plus:
-                if st.button("+ 10", key="stock_plus10"):
+                if button("+ 10", key="stock_plus10"):
                     st.session_state.draft_stock = new_stock + 10
                     st.rerun()
 
-            if st.button("Review Stock Update", type="primary", key="stock_review"):
+            if button("Review Stock Update", type="primary", key="stock_review"):
                 if new_stock < 0:
                     st.error("Stock cannot be negative.")
                 elif new_stock == item["stock"]:
@@ -595,13 +613,13 @@ if page == "home":
 
     st.subheader("Choose Your Preference")
 
-    if st.button("🛒 Customer", type="primary", key="home_customer"):
+    if button("🛒 Customer", type="primary", key="home_customer"):
         start_customer()
 
-    if st.button("🧑‍💼 Admin", key="home_admin"):
+    if button("🧑‍💼 Admin", key="home_admin"):
         start_admin()
 
-    if st.button("🚪 Exit", key="home_exit"):
+    if button("🚪 Exit", key="home_exit"):
         go_to("exit")
 
     show_html('<div class="footer-note">Designed &amp; Deployed by Hari</div>')
@@ -614,7 +632,7 @@ elif page == "exit":
     show_header("Thank you for visiting")
     st.success("Thank you for visiting ShopFlow!")
 
-    if st.button("Back to Home", type="primary", key="exit_home"):
+    if button("Back to Home", type="primary", key="exit_home"):
         go_to("home")
 
 
@@ -627,19 +645,19 @@ elif page == "customer":
     st.caption(f"Items in cart: {cart_count()}")
     st.subheader("Customer Menu")
 
-    if st.button("1. View Products", key="c_menu_view"):
+    if button("1. View Products", key="c_menu_view"):
         go_to("customer_view")
 
-    if st.button("2. Search Product", key="c_menu_search"):
+    if button("2. Search Product", key="c_menu_search"):
         go_to("customer_search")
 
-    if st.button("3. Add to Cart", key="c_menu_add"):
+    if button("3. Add to Cart", key="c_menu_add"):
         go_to("customer_add")
 
-    if st.button("4. View Cart", key="c_menu_cart"):
+    if button("4. View Cart", key="c_menu_cart"):
         go_to("cart")
 
-    if st.button("5. Back to Main Menu", key="c_menu_home"):
+    if button("5. Back to Main Menu", key="c_menu_home"):
         go_home()
 
 
@@ -649,7 +667,7 @@ elif page == "customer_view":
 
     show_header("Customer / View Products")
 
-    if st.button("← Back to Customer Menu", key="view_back"):
+    if button("← Back to Customer Menu", key="view_back"):
         go_to("customer")
 
     st.subheader("Our Products")
@@ -662,7 +680,7 @@ elif page == "customer_search":
 
     show_header("Customer / Search Product")
 
-    if st.button("← Back to Customer Menu", key="search_back"):
+    if button("← Back to Customer Menu", key="search_back"):
         go_to("customer")
 
     st.subheader("Browse and select a product")
@@ -678,7 +696,7 @@ elif page == "customer_add":
 
     show_header("Customer / Add to Cart")
 
-    if st.button("← Back to Customer Menu", key="add_back"):
+    if button("← Back to Customer Menu", key="add_back"):
         go_to("customer")
 
     products = st.session_state.customer_products
@@ -699,7 +717,7 @@ elif page == "cart":
 
     show_header("Customer / Your Cart")
 
-    if st.button("← Back to Customer Menu", key="cart_back"):
+    if button("← Back to Customer Menu", key="cart_back"):
         go_to("customer")
 
     products = st.session_state.customer_products
@@ -727,7 +745,7 @@ elif page == "cart":
                 minus_col, plus_col, remove_col = st.columns(3)
 
                 with minus_col:
-                    if st.button("− 1", key=f"minus_{product_id}"):
+                    if button("− 1", key=f"minus_{product_id}"):
                         item["stock"] += 1            # one item goes back to stock
                         if quantity > 1:
                             cart[product_id] -= 1
@@ -737,14 +755,14 @@ elif page == "cart":
 
                 with plus_col:
                     # Disabled when no stock is left.
-                    if st.button("+ 1", key=f"plus_{product_id}",
-                                 disabled=item["stock"] <= 0):
+                    if button("+ 1", key=f"plus_{product_id}",
+                              disabled=item["stock"] <= 0):
                         cart[product_id] += 1
                         item["stock"] -= 1
                         st.rerun()
 
                 with remove_col:
-                    if st.button("Remove", key=f"remove_{product_id}"):
+                    if button("Remove", key=f"remove_{product_id}"):
                         item["stock"] += quantity     # everything goes back to stock
                         del cart[product_id]
                         st.rerun()
@@ -755,7 +773,7 @@ elif page == "cart":
         show_html('<hr class="section-line">')
         st.subheader(f"Grand Total: {money(grand_total)}")
 
-        if st.button("Complete Order / Payment", type="primary", key="cart_checkout"):
+        if button("Complete Order / Payment", type="primary", key="cart_checkout"):
             go_to("checkout")
 
 
@@ -785,19 +803,19 @@ elif page == "checkout":
         )
         st.write(f"Order amount: **{money(order['total'])}**")
 
-        if st.button("Continue Shopping", type="primary", key="checkout_continue"):
+        if button("Continue Shopping", type="primary", key="checkout_continue"):
             go_to("customer")
 
     elif not cart:
 
         st.info("Your cart is empty.")
 
-        if st.button("← Back to Customer Menu", key="checkout_empty_back"):
+        if button("← Back to Customer Menu", key="checkout_empty_back"):
             go_to("customer")
 
     else:
 
-        if st.button("← Back to Cart", key="checkout_back"):
+        if button("← Back to Cart", key="checkout_back"):
             go_to("cart")
 
         total = sum(products[pid]["price"] * qty for pid, qty in cart.items())
@@ -809,7 +827,7 @@ elif page == "checkout":
             customer_name = st.text_input("Name", placeholder="Enter your name")
             customer_email = st.text_input("Email", placeholder="Enter your email address")
             customer_phone = st.text_input("Phone number", placeholder="Enter your 10-digit phone number")
-            submitted = st.form_submit_button("Place Order", type="primary")
+            submitted = submit_button("Place Order", type="primary")
 
         if submitted:
             name = customer_name.strip()
@@ -846,22 +864,22 @@ elif page == "admin":
 
     st.subheader("Admin Menu")
 
-    if st.button("1. View Products", key="a_menu_view"):
+    if button("1. View Products", key="a_menu_view"):
         go_to("admin_view")
 
-    if st.button("2. Add Product", key="a_menu_add"):
+    if button("2. Add Product", key="a_menu_add"):
         go_to("admin_add")
 
-    if st.button("3. Delete Product", key="a_menu_delete"):
+    if button("3. Delete Product", key="a_menu_delete"):
         go_to("admin_delete")
 
-    if st.button("4. Update Price", key="a_menu_price"):
+    if button("4. Update Price", key="a_menu_price"):
         go_to("admin_price")
 
-    if st.button("5. Update Stock", key="a_menu_stock"):
+    if button("5. Update Stock", key="a_menu_stock"):
         go_to("admin_stock")
 
-    if st.button("6. Back to Main Menu", key="a_menu_home"):
+    if button("6. Back to Main Menu", key="a_menu_home"):
         go_home()
 
 
@@ -871,7 +889,7 @@ elif page == "admin_view":
 
     show_header("Admin / View Products")
 
-    if st.button("← Back to Admin Panel", key="aview_back"):
+    if button("← Back to Admin Panel", key="aview_back"):
         go_to("admin")
 
     st.subheader("Product List")
@@ -884,7 +902,7 @@ elif page == "admin_add":
 
     show_header("Admin / Add Product")
 
-    if st.button("← Back to Admin Panel", key="aadd_back"):
+    if button("← Back to Admin Panel", key="aadd_back"):
         go_to("admin")
 
     show_message()
@@ -901,7 +919,7 @@ elif page == "admin_add":
         product_price = st.number_input("Price (₹)", min_value=0.01, value=10.0,
                                         step=1.0, format="%.2f")
         product_stock = st.number_input("Available stock", min_value=0, value=10, step=1)
-        submitted = st.form_submit_button("Add Product", type="primary")
+        submitted = submit_button("Add Product", type="primary")
 
     if submitted:
         name = product_name.strip()
@@ -939,7 +957,7 @@ elif page == "admin_delete":
 
     show_header("Admin / Delete Product")
 
-    if st.button("← Back to Admin Panel", key="adel_back"):
+    if button("← Back to Admin Panel", key="adel_back"):
         go_to("admin")
 
     products = st.session_state.admin_products
@@ -959,7 +977,7 @@ elif page == "admin_price":
 
     show_header("Admin / Update Price")
 
-    if st.button("← Back to Admin Panel", key="aprice_back"):
+    if button("← Back to Admin Panel", key="aprice_back"):
         go_to("admin")
 
     products = st.session_state.admin_products
@@ -979,7 +997,7 @@ elif page == "admin_stock":
 
     show_header("Admin / Update Stock")
 
-    if st.button("← Back to Admin Panel", key="astock_back"):
+    if button("← Back to Admin Panel", key="astock_back"):
         go_to("admin")
 
     products = st.session_state.admin_products
@@ -991,3 +1009,4 @@ elif page == "admin_stock":
         show_message()
 
     show_product_grid(products, "selected_admin", "astock", stock_panel)
+        
