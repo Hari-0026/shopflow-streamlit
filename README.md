@@ -8,7 +8,7 @@ I originally developed it as a Python-based grocery management application. Late
 
 ## 🌐 Live Demo
 
-👉 [Try the ShopFlow Grocery Application](YOUR_STREAMLIT_APP_URL)
+[![Try Now](https://img.shields.io/badge/TRY_NOW-Open_ShopFlow-2E8B57?style=for-the-badge&logo=streamlit&logoColor=white)](https://shopflow-app-c5xfcmuhk2dud7kogjqbx8.streamlit.app/)
 
 ## Features
 
